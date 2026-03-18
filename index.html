@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            background-color: #f4f4f9;
+        }
+        #judul { 
+            font-family: 'Segoe UI', sans-serif; 
+            color: #333; 
+            transition: all 0.4s ease; 
+        }
+        .btn-modern {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-modern:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <h1 id="judul">Klik Dibawah Ini</h1>
+    <button id="btnAksi" class="btn-modern">Klik</button>
+
+    <script>
+        // Menggunakan querySelector (lebih fleksibel dibanding getElementById)
+        const elJudul = document.querySelector('#judul');
+        const elTombol = document.querySelector('#btnAksi');
+
+        // Menggunakan Arrow Function dan logika Toggle
+        elTombol.addEventListener('click', () => {
+            if (elJudul.innerText === "Berhasil!") {
+                elJudul.innerText = "Klik Dibawah Ini";
+                elJudul.style.color = "#333";
+                elTombol.innerText = "Klik";
+                elTombol.style.backgroundColor = "#007bff";
+            } else {
+                elJudul.innerText = "Berhasil!";
+                elJudul.style.color = "#28a745"; // Warna Hijau
+                elTombol.innerText = "Reset Tampilan";
+                elTombol.style.backgroundColor = "#dc3545"; // Warna Merah untuk reset
+            }
+        });
+    </script>
+
+</body>
+</html>
